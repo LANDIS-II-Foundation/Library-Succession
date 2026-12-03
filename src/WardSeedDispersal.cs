@@ -68,7 +68,8 @@ namespace Landis.Library.Succession
                     double MaxD = (double)species.MaxSeedDist;
 
                     if (distance > MaxD + ((double)Model.Core.CellLength / 2.0 * 1.414))
-                        established = false;  //Check no further
+                        //established = false;  //Check no further
+                        break;
 
                     double dispersalProb = GetDispersalProbability(EffD, MaxD, distance);
                     var uniformProb = randomGen == null ? Model.Core.NextDouble() : randomGen.NextDouble();
